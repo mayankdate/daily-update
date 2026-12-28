@@ -48,12 +48,6 @@
  {% endif %}
 </section>
 
-<div class="section-label"><span>01 / THE DAY AHEAD</span><a href="#news">Jump to the briefing ↓</a></div>
-<section class="daily-grid" aria-label="Your day">
- <details class="day-panel" id="workout-panel" open><summary><span>Workout <small>{{ workouts | length }}</small></span><span class="expand-mark" aria-hidden="true">+</span></summary><div class="panel-body"><p class="loadout">{{ weekday }} / {{ loadout }}</p>
- {% if build_status.get('Workout') == 'unavailable' %}<p class="empty">Workout unavailable. Check the Notion connection.</p>{% elif workouts %}<ul class="workouts">{% for w in workouts %}<li><strong>{{ w.name }}</strong><span>{% if w.sets is not none %}{{ w.sets | round(0) | int }} × {{ w.reps or '—' }}{% endif %}{% if w.weight_kg is not none %} · {{ w.weight_kg }} kg{% endif %}{% if w.rest %} · {{ w.rest | round(0) | int }}s rest{% endif %}</span>{% if w.muscles %}<small>{{ w.muscles | join(' · ') }}</small>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="empty">No workout scheduled for this day and loadout.</p>{% endif %}</div></details>
-</section>
-
 {% if music_releases %}
 <section class="music-section" aria-labelledby="music-title">
  <div class="section-label"><span>ON THE RECORD / NEW MUSIC</span><span>{{ music_releases | length }} RECENT RELEASES</span></div>
@@ -64,7 +58,7 @@
 {% endif %}
 
 <main id="news">
- <div class="section-label"><span>02 / YOUR SIGNAL</span><span>{{ news | length }} SELECTED STORIES</span></div>
+ <div class="section-label"><span>01 / YOUR SIGNAL</span><span>{{ news | length }} SELECTED STORIES</span></div>
  <div class="briefing-header"><div><span class="eyebrow">THE WORLD, FILTERED FOR YOU</span><h2>The briefing<span>.</span></h2></div><p>Fresh ideas. Useful tools.<br>Worlds worth getting lost in.</p></div>
  <div class="news-controls" id="news-controls" hidden>
   <nav class="topic-tabs" aria-label="Filter by topic"><button type="button" class="active" data-topic="all" aria-pressed="true">All signals <span>{{ news | length }}</span></button>{% for t in topics %}<button type="button" data-topic="{{ t.id }}" aria-pressed="false">{{ t.name }} <span>{{ news | selectattr('group_id','equalto',t.id) | list | length }}</span></button>{% endfor %}</nav>
@@ -85,7 +79,7 @@
  <details class="source-health"><summary>Behind the briefing <span>{{ source_status | selectattr('status','equalto','ok') | list | length }}/{{ source_status | length }} feed requests available</span></summary><div class="health-body"><p>Scores balance topic relevance, editable source preferences, freshness, practical cues and update cues. Similar headlines are removed, and each source has a cap. Scores do not verify claims or establish independent corroboration. Broadly similar reporting may still appear.</p><ul>{% for s in source_status %}<li><span>{{ s.id }} / {{ s.method }}</span><span class="{% if s.status != 'ok' %}warning{% endif %}">{{ s.status }}{% if s.status == 'ok' %} · {{ s.entries }} entries{% endif %}</span></li>{% endfor %}</ul></div></details>
 </main>
 
-<section class="comics-section"><div class="section-label"><span>03 / THE FUNNY PAGES</span><span>A SMALL DETOUR</span></div>{% for name,status in build_status.items() %}{% if name.startswith("Comic:") and status == "unavailable" %}<p class="integration-note">{{ name }} · feed unavailable this build.</p>{% endif %}{% endfor %}<div class="comic-strip">{% for c in comics %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer"><span class="eyebrow">{{ c.source }}</span><strong>{{ c.title }} ↗</strong><small>{{ c.when }}</small></a>{% else %}<p class="empty">No recent comic updates available.</p>{% endfor %}</div></section>
+<section class="comics-section"><div class="section-label"><span>02 / THE FUNNY PAGES</span><span>A SMALL DETOUR</span></div>{% for name,status in build_status.items() %}{% if name.startswith("Comic:") and status == "unavailable" %}<p class="integration-note">{{ name }} · feed unavailable this build.</p>{% endif %}{% endfor %}<div class="comic-strip">{% for c in comics %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer"><span class="eyebrow">{{ c.source }}</span><strong>{{ c.title }} ↗</strong><small>{{ c.when }}</small></a>{% else %}<p class="empty">No recent comic updates available.</p>{% endfor %}</div></section>
 <footer><span>THE DAILY BRIEF <span class="accent">/</span> {{ owner_name }}</span><span>Built {{ built_at }} · <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather by Open-Meteo</a></span><a href="#top" id="back-top">Back to top ↑</a></footer>
 </div>
 <script id="weather-config" type="application/json">{{ weather_client | tojson }}</script>

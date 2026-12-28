@@ -5,18 +5,18 @@ A personal newspaper with a modern editorial/cyberpunk design, built in one edit
 ## Update your existing project
 
 1. Copy `scripts/`, `pyproject.toml`, `uv.lock`, `.python-version`, `CLAUDE.md`, and `.gitignore` into the matching places in your project. Merge any project-specific ignore rules you have added.
-2. Keep your existing local `notion_workoutdash_token.txt` in the project root. Tokens are not included in this download.
+2. No tokens are needed; the build reads no Notion data.
 3. Run `uv sync` in the project folder (needs [uv](https://docs.astral.sh/uv/)). It creates `.venv` with the exact package versions in `uv.lock`. In VS Code, select that `.venv` as the notebook kernel.
 4. Open `scripts/build_brief.ipynb`, edit the split configuration files described below, and Run All. This writes `docs/index.html`, `docs/daily_brief.html`, both favicons, and `docs/news_diagnostics.json`.
 5. Open `docs/index.html` locally or push your rendered `docs/` folder to your existing GitHub Pages repository.
 
-The included `preview/index.html` uses **illustrative sample content**, clearly labelled on the page. It is for inspecting the layout before connecting Notion. Preview links lead to publisher homepages rather than fictional article URLs. The included `docs/` starts with the same labelled sample preview. Run your notebook to replace it with your personal edition. `preview/releases.html` demonstrates the new-release state;
+The included `preview/index.html` uses **illustrative sample content**, clearly labelled on the page. It is for inspecting the layout. Preview links lead to publisher homepages rather than fictional article URLs. The included `docs/` starts with the same labelled sample preview. Run your notebook to replace it with your personal edition. `preview/releases.html` demonstrates the new-release state;
 
 ## What changed
 
 - Dark green-black panels, warm editorial type, lime and cyan accents. A remembered light theme is also included. System fonts keep the page fast and avoid font downloads.
-- Phone layout: swipable hourly weather, stacked collapsible daily panels, horizontally scrollable topic filters, full-width readable story cards, and generous tap targets.
-- Gym loadout appears only inside Workout. The volume/issue numbers are gone.
+- Phone layout: swipable hourly weather, horizontally scrollable topic filters, full-width readable story cards, and generous tap targets.
+- The volume/issue numbers are gone.
 - **Music is conditional:** without recent releases, a compact 152px Spotify player sits beside weather (right-aligned beneath it on phones). When tracked artists have releases, the player disappears and a dedicated music section lists them with artist/title Spotify search links. Search links avoid guessing a track or album ID; the button says “Find on Spotify.” Detection uses MusicBrainz and the configurable `music_lookback_days` (currently 60). Release groups are paginated; one failed artist check does not discard other artists’ releases. Failed checks are labelled.
 - Concise equal-width news cards with a short reason; expand “Details & score” for the excerpt and complete ranking breakdown.
 - News filters, instant search, priority/newest sorting, show more, publisher labels, and an expandable score explanation per story.
@@ -40,7 +40,7 @@ Your supplied configuration was split by purpose; Culture is now merged into Mov
 | `config_topics/geopolitics.yaml`, `lifestyle.yaml` | The other topic watchlists and preferences |
 | `config_news.yaml` | Ranking weights, limits, freshness, discovery edition, topic order |
 | `config_sources.yaml` | Publisher definitions, RSS URLs, domain rules, source preferences |
-| `config_settings.yaml` | Name, timezone, location, workout loadout, Notion IDs, browser weather refresh |
+| `config_settings.yaml` | Name, timezone, location, browser weather refresh |
 
 **For this migration:** copy all four `config_*.yaml` files and the entire `config_topics/` folder alongside the updated notebook and templates. The previous `scripts/config.yaml` is no longer loaded; remove it or keep it outside `scripts/` as your own archive. Tokens stay in their existing files/environment variables.
 
@@ -72,7 +72,7 @@ These are **transparent title/excerpt heuristics**, not measured reliability pro
 
 Collection fetches direct feeds once, with bounded parallelism and timeouts. Optional Google News discovery uses `site:` constraints and accepts only source metadata matching the approved domain/path. Google redirect links remain Google links; the notebook does not silently guess the final article URL. Feeds or entries without usable dates, approved links, or relevant topics are rejected. Canonical URLs and conservatively similar headlines remove common duplicates, but cannot detect every syndicated/reworded story.
 
-`docs/news_diagnostics.json` records candidates, component scores, selected IDs and source health. It contains no Notion workout data. Source failures are also visible in **Behind the briefing**. Change a source URL or preference when your editorial judgment changes.
+`docs/news_diagnostics.json` records candidates, component scores, selected IDs and source health. Source failures are also visible in **Behind the briefing**. Change a source URL or preference when your editorial judgment changes.
 
 ## Weather cache and reading-time highlight
 
@@ -82,13 +82,13 @@ At reading time, the page uses the clock in your configured timezone to highligh
 
 The note always shows the cache’s date and timestamp. **The live element is the clock/marker; weather values are forecasts, not live observations.** If the current hour is outside the cache, the page says so and removes the NOW marker. It never re-labels yesterday’s forecast as today’s.
 
-With `weather_browser_refresh: true` in `config_settings.yaml`, the page requests a fresh daily forecast once its data is at least an hour old, or the date changes. Failed refreshes retain the cached display and show an unavailable label; retries are spaced by at least five minutes. With refresh disabled or offline, the clock-based highlight still works for any hour in the cached day. News and Notion still refresh only on notebook builds.
+With `weather_browser_refresh: true` in `config_settings.yaml`, the page requests a fresh daily forecast once its data is at least an hour old, or the date changes. Failed refreshes retain the cached display and show an unavailable label; retries are spaced by at least five minutes. With refresh disabled or offline, the clock-based highlight still works for any hour in the cached day. News still refreshes only on notebook builds.
 
 ## GitHub automation
 
 An updated `.github/workflows/daily-brief.yml` is included. It builds four times a day, at approximately 06:00, 12:00, 18:00 and 00:00 IST (schedulers may be delayed). Copy it if you want that schedule; retain your current workflow if you prefer once daily. Do not keep two equivalent workflows enabled.
 
-Keep your existing `NOTION_WORKOUT_TOKEN` repository secret. A missing or failed Notion connection displays “unavailable”; it does not stop the news build. Existing Notion data-source IDs are preserved.
+No repository secrets are needed.
 
 A build with no selected stories, or with fewer than half of its feed requests working (`min_feed_success` in `config_news.yaml`), fails on purpose and leaves the previous page in place.
 
@@ -116,7 +116,7 @@ CLAUDE.md                   Project handoff notes
 
 ## Privacy behavior carried forward
 
-The page and this repository are public. Tasks and countdowns are not published. Workout exercises and weights are. Tokens stay in ignored local files or repository secrets.
+The page and this repository are public. Tasks, countdowns and workouts are not published.
 
 ## Integration references
 

@@ -40,8 +40,6 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - name: Build edition
-        env:
-          NOTION_WORKOUT_TOKEN: ${{ secrets.NOTION_WORKOUT_TOKEN }}
         run: uv run --locked python -m nbconvert --to notebook --execute scripts/build_brief.ipynb --output /tmp/daily-brief-executed.ipynb --ExecutePreprocessor.timeout=600
       - name: Commit rendered edition
         run: |
