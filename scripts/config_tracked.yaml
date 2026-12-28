@@ -1,11 +1,5 @@
-# Frequently changed: countdowns, music artists and webcomic subscriptions.
+# Frequently changed: music artists and webcomic subscriptions.
 # UTF-8; spaces for indentation; quote dates and IDs. Tokens stay outside YAML.
-countdowns:
-- name: 90-Day Fitness Challenge
-  date: '2026-12-31'
-- name: Birthday
-  date: '2027-04-03'
-
 #WEBS COMICS
 webcomic_feeds:
 - name: xkcd

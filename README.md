@@ -5,12 +5,12 @@ A personal newspaper with a modern editorial/cyberpunk design, built in one edit
 ## Update your existing project
 
 1. Copy `scripts/`, `pyproject.toml`, `uv.lock`, `.python-version`, `CLAUDE.md`, and `.gitignore` into the matching places in your project. Merge any project-specific ignore rules you have added.
-2. Keep your existing local `notion_tasks_token.txt` and `notion_workoutdash_token.txt` in the project root. Tokens are not included in this download.
+2. Keep your existing local `notion_workoutdash_token.txt` in the project root. Tokens are not included in this download.
 3. Run `uv sync` in the project folder (needs [uv](https://docs.astral.sh/uv/)). It creates `.venv` with the exact package versions in `uv.lock`. In VS Code, select that `.venv` as the notebook kernel.
 4. Open `scripts/build_brief.ipynb`, edit the split configuration files described below, and Run All. This writes `docs/index.html`, `docs/daily_brief.html`, both favicons, and `docs/news_diagnostics.json`.
 5. Open `docs/index.html` locally or push your rendered `docs/` folder to your existing GitHub Pages repository.
 
-The included `preview/index.html` uses **illustrative sample content**, clearly labelled on the page. It is for inspecting the layout before connecting Notion. Preview links lead to publisher homepages rather than fictional article URLs. The included `docs/` starts with the same labelled sample preview. Run your notebook to replace it with your personal edition. `preview/releases.html` demonstrates the new-release state; `preview/many.html` demonstrates a longer countdown list.
+The included `preview/index.html` uses **illustrative sample content**, clearly labelled on the page. It is for inspecting the layout before connecting Notion. Preview links lead to publisher homepages rather than fictional article URLs. The included `docs/` starts with the same labelled sample preview. Run your notebook to replace it with your personal edition. `preview/releases.html` demonstrates the new-release state;
 
 ## What changed
 
@@ -18,7 +18,6 @@ The included `preview/index.html` uses **illustrative sample content**, clearly 
 - Phone layout: swipable hourly weather, stacked collapsible daily panels, horizontally scrollable topic filters, full-width readable story cards, and generous tap targets.
 - Gym loadout appears only inside Workout. The volume/issue numbers are gone.
 - **Music is conditional:** without recent releases, a compact 152px Spotify player sits beside weather (right-aligned beneath it on phones). When tracked artists have releases, the player disappears and a dedicated music section lists them with artist/title Spotify search links. Search links avoid guessing a track or album ID; the button says “Find on Spotify.” Detection uses MusicBrainz and the configurable `music_lookback_days` (currently 60). Release groups are paginated; one failed artist check does not discard other artists’ releases. Failed checks are labelled.
-- Compact task rows without checkboxes, plus compact countdown rows that fit additional events.
 - Concise equal-width news cards with a short reason; expand “Details & score” for the excerpt and complete ranking breakdown.
 - News filters, instant search, priority/newest sorting, show more, publisher labels, and an expandable score explanation per story.
 - Comics are a compact horizontal strip at the end on phones.
@@ -34,7 +33,7 @@ Your supplied configuration was split by purpose; Culture is now merged into Mov
 
 | File under `scripts/` | Edit when you want to change |
 | --- | --- |
-| `config_tracked.yaml` | Countdowns, tracked artists, music lookback, comic subscriptions |
+| `config_tracked.yaml` | Tracked artists, music lookback, comic subscriptions |
 | `config_topics/movies.yaml` | Movies, shows, Harry Potter, fantasy, audiobooks, keywords, boosts and sources |
 | `config_topics/gaming.yaml` | Games and franchises to follow |
 | `config_topics/ai.yaml`, `data.yaml`, `tech.yaml` | Technical interests and topic-specific sources |
@@ -49,9 +48,9 @@ After editing any configuration file, **Run All**. The loader works from the roo
 
 To add a topic, copy a file in `config_topics/`, give it a unique `id`, and edit its fields. Every `.yaml` file there is loaded automatically. Optional `topic_order` in `config_news.yaml` controls display order; new topics not listed there appear afterwards. Remove a topic by moving its YAML file out of that folder (then tidy `topic_order` if desired).
 
-Movie/show/game tracking is in that topic's `keywords`, `boost`, and `query`; music/comics/countdowns live in `config_tracked.yaml`. There are no duplicate watchlist settings to synchronize. Source IDs in topics refer to `config_sources.yaml`. `dedicated_sources` bypasses keyword matching, so use it only for focused feeds.
+Movie/show/game tracking is in that topic's `keywords`, `boost`, and `query`; music/comics live in `config_tracked.yaml`. There are no duplicate watchlist settings to synchronize. Source IDs in topics refer to `config_sources.yaml`. `dedicated_sources` bypasses keyword matching, so use it only for focused feeds.
 
-Use spaces, `true`/`false`, and `null` for an empty RSS URL. Quote dates and IDs. Unquoted countdown dates are also supported. Run `uv sync` once if you have not already added PyYAML. Future notebook/template updates should preserve your customized configuration files.
+Use spaces, `true`/`false`, and `null` for an empty RSS URL. Quote dates and IDs. Run `uv sync` once if you have not already added PyYAML. Future notebook/template updates should preserve your customized configuration files.
 
 English/global coverage remains exactly as supplied. A Google News edition is not a worldwide filter; the global source list provides geographic breadth. RSS availability, article language, streaming availability, publisher-level diversity, and spoiler filtering retain the existing limitations. Source scores are editorial preferences, not accuracy measurements.
 
@@ -73,7 +72,7 @@ These are **transparent title/excerpt heuristics**, not measured reliability pro
 
 Collection fetches direct feeds once, with bounded parallelism and timeouts. Optional Google News discovery uses `site:` constraints and accepts only source metadata matching the approved domain/path. Google redirect links remain Google links; the notebook does not silently guess the final article URL. Feeds or entries without usable dates, approved links, or relevant topics are rejected. Canonical URLs and conservatively similar headlines remove common duplicates, but cannot detect every syndicated/reworded story.
 
-`docs/news_diagnostics.json` records candidates, component scores, selected IDs and source health. It contains no Notion task or workout data. Source failures are also visible in **Behind the briefing**. Change a source URL or preference when your editorial judgment changes.
+`docs/news_diagnostics.json` records candidates, component scores, selected IDs and source health. It contains no Notion workout data. Source failures are also visible in **Behind the briefing**. Change a source URL or preference when your editorial judgment changes.
 
 ## Weather cache and reading-time highlight
 
@@ -83,13 +82,15 @@ At reading time, the page uses the clock in your configured timezone to highligh
 
 The note always shows the cache’s date and timestamp. **The live element is the clock/marker; weather values are forecasts, not live observations.** If the current hour is outside the cache, the page says so and removes the NOW marker. It never re-labels yesterday’s forecast as today’s.
 
-With `weather_browser_refresh: true` in `config_settings.yaml`, the page requests a fresh daily forecast once its data is at least an hour old, or the date changes. Failed refreshes retain the cached display and show an unavailable label; retries are spaced by at least five minutes. With refresh disabled or offline, the clock-based highlight still works for any hour in the cached day. News, Notion and countdowns still refresh only on notebook builds.
+With `weather_browser_refresh: true` in `config_settings.yaml`, the page requests a fresh daily forecast once its data is at least an hour old, or the date changes. Failed refreshes retain the cached display and show an unavailable label; retries are spaced by at least five minutes. With refresh disabled or offline, the clock-based highlight still works for any hour in the cached day. News and Notion still refresh only on notebook builds.
 
 ## GitHub automation
 
 An updated `.github/workflows/daily-brief.yml` is included. It builds four times a day, at approximately 06:00, 12:00, 18:00 and 00:00 IST (schedulers may be delayed). Copy it if you want that schedule; retain your current workflow if you prefer once daily. Do not keep two equivalent workflows enabled.
 
-Keep your existing repository secrets: `NOTION_TASKS_TOKEN` and `NOTION_WORKOUT_TOKEN`. A missing or failed Notion connection displays “unavailable”; it does not stop the news build or masquerade as an empty task list. Existing Notion property names/data-source IDs are preserved.
+Keep your existing `NOTION_WORKOUT_TOKEN` repository secret. A missing or failed Notion connection displays “unavailable”; it does not stop the news build. Existing Notion data-source IDs are preserved.
+
+A build with no selected stories, or with fewer than half of its feed requests working (`min_feed_success` in `config_news.yaml`), fails on purpose and leaves the previous page in place.
 
 The supplied workflow is for the existing GitHub Pages **Deploy from a branch → docs/** setup. If your repository uses a custom Pages Actions deployment, retain that deployment workflow; this file only renders and commits the edition. Executed notebooks go to `/tmp`, not back into the repository. A push by the Actions token may not trigger another workflow, so a custom deployment must explicitly build/deploy in the same workflow or use its existing mechanism.
 
@@ -115,7 +116,7 @@ CLAUDE.md                   Project handoff notes
 
 ## Privacy behavior carried forward
 
-`mask_private_tasks=True` masks titles only when the Notion Tasks database has a checked `Private` checkbox. It does not make the page private, hide task types, or conceal other task/workout metadata. Rendered `docs/` is whatever your existing Pages audience can access. Tokens stay in ignored local files or repository secrets.
+The page and this repository are public. Tasks and countdowns are not published. Workout exercises and weights are. Tokens stay in ignored local files or repository secrets.
 
 ## Integration references
 

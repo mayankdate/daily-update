@@ -41,13 +41,12 @@ jobs:
       - run: uv sync --locked
       - name: Build edition
         env:
-          NOTION_TASKS_TOKEN: ${{ secrets.NOTION_TASKS_TOKEN }}
           NOTION_WORKOUT_TOKEN: ${{ secrets.NOTION_WORKOUT_TOKEN }}
         run: uv run --locked python -m nbconvert --to notebook --execute scripts/build_brief.ipynb --output /tmp/daily-brief-executed.ipynb --ExecutePreprocessor.timeout=600
       - name: Commit rendered edition
         run: |
           git config user.name 'mayankdate'
-          git config user.email 'mayank.date@gmail.com'
+          git config user.email '174359629+mayankdate@users.noreply.github.com'
           git add docs/
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily brief'

@@ -4,6 +4,8 @@ news:
   max_per_group: 10
   max_per_source: 2
   min_score: 35
+  # A build is not published if fewer than this share of feed requests succeed (or no story is selected).
+  min_feed_success: 0.5
   half_life_hours: 36
   google_discovery: true
   workers: 6

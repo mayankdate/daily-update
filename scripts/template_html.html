@@ -50,14 +50,8 @@
 
 <div class="section-label"><span>01 / THE DAY AHEAD</span><a href="#news">Jump to the briefing ↓</a></div>
 <section class="daily-grid" aria-label="Your day">
- <details class="day-panel" id="tasks-panel" open><summary><span>Tasks <small>{{ tasks | length }}</small></span><span class="expand-mark" aria-hidden="true">+</span></summary><div class="panel-body">
- {% if build_status.get('Tasks') == 'unavailable' %}<p class="empty">Tasks unavailable. Check the Notion connection.</p>{% elif tasks %}
- <ul class="tasks">{% for t in tasks %}<li class="{% if t.done %}done{% endif %}"><span class="task-title">{{ t.title }}</span>{% if t.type %}<small>{{ t.type }}</small>{% endif %}{% if t.done %}<span class="sr-only">Completed</span>{% endif %}</li>{% endfor %}</ul>
- {% else %}<p class="empty">A clear calendar. Nothing scheduled today.</p>{% endif %}</div></details>
  <details class="day-panel" id="workout-panel" open><summary><span>Workout <small>{{ workouts | length }}</small></span><span class="expand-mark" aria-hidden="true">+</span></summary><div class="panel-body"><p class="loadout">{{ weekday }} / {{ loadout }}</p>
  {% if build_status.get('Workout') == 'unavailable' %}<p class="empty">Workout unavailable. Check the Notion connection.</p>{% elif workouts %}<ul class="workouts">{% for w in workouts %}<li><strong>{{ w.name }}</strong><span>{% if w.sets is not none %}{{ w.sets | round(0) | int }} × {{ w.reps or '—' }}{% endif %}{% if w.weight_kg is not none %} · {{ w.weight_kg }} kg{% endif %}{% if w.rest %} · {{ w.rest | round(0) | int }}s rest{% endif %}</span>{% if w.muscles %}<small>{{ w.muscles | join(' · ') }}</small>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="empty">No workout scheduled for this day and loadout.</p>{% endif %}</div></details>
- <details class="day-panel" id="countdowns-panel" open><summary><span>On the horizon <small>{{ countdowns | length }}</small></span><span class="expand-mark" aria-hidden="true">+</span></summary><div class="panel-body">
- {% for c in countdowns %}<div class="countdown"><div><span>{{ c.name }}</span><small>{{ c.date_pretty }}</small></div><strong>{{ c.label }}</strong></div>{% else %}<p class="empty">No countdowns yet.</p>{% endfor %}</div></details>
 </section>
 
 {% if music_releases %}
@@ -103,7 +97,6 @@
   document.documentElement.dataset.theme=next; try{localStorage.setItem('brief-theme',next);}catch(e){}
  });
  document.getElementById('back-top').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
- if(window.matchMedia('(max-width: 700px)').matches){document.getElementById('workout-panel').open=false;document.getElementById('countdowns-panel').open=false;}
  const cards=[...document.querySelectorAll('.story')],container=document.getElementById('stories');
  let topic='all',limit=12;
  const input=document.getElementById('story-search'),sort=document.getElementById('story-sort'),more=document.getElementById('show-more');
